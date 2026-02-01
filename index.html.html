@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Mahek 🕊️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --pink: #ff4d6d;
+            --paper: #fff9e6;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100vh; width: 100%;
+            display: flex; justify-content: center; align-items: center;
+            background: #0a0a0a; font-family: 'Poppins', sans-serif; color: white; overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .container { text-align: center; width: 100%; max-width: 420px; padding: 20px; position: relative; }
+
+        /* --- HEART SECTION --- */
+        .heart-btn { font-size: 90px; cursor: pointer; user-select: none; display: inline-block; filter: drop-shadow(0 0 20px #ff4d6d); }
+        .heart-beat { animation: beat 1.2s infinite; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        
+        .progress-container { width: 220px; height: 10px; background: #222; border-radius: 10px; margin: 25px auto; overflow: hidden; border: 1px solid #444; }
+        #progressBar { width: 0%; height: 100%; background: var(--pink); box-shadow: 0 0 15px var(--pink); transition: width 0.1s linear; }
+
+        /* --- PAGES --- */
+        #distractionPage, #giftPage, #ticketPage, #letterPage { display: none; }
+        .tag { padding: 15px; border-radius: 50px; margin: 12px auto; width: 85%; font-weight: bold; cursor: pointer; transition: 0.5s; box-shadow: 0 8px 15px rgba(0,0,0,0.4); }
+        .gift-box { font-size: 110px; cursor: pointer; animation: wobble 0.8s infinite; display: inline-block; filter: drop-shadow(0 0 25px #ff4d6d); position: relative; z-index: 10; }
+        @keyframes wobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+
+        /* --- BLAST ANIMATION --- */
+        .particle {
+            position: absolute; width: 10px; height: 10px; pointer-events: none; opacity: 0;
+            border-radius: 50%; animation: explode 0.8s ease-out forwards;
+        }
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        /* --- GOLDEN TICKET & POLAROID --- */
+        .golden-ticket { 
+            background: var(--gold); color: #4b360b; padding: 25px; 
+            border-radius: 20px; border: 3px dashed #4b360b; 
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.5); position: relative;
+        }
+        .postcard-frame {
+            display: none; width: 280px; background: white; padding: 12px; padding-bottom: 40px;
+            margin: 10px auto; box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            transform: rotate(-2deg); animation: postcardShow 0.6s ease; cursor: pointer;
+        }
+        @keyframes postcardShow { from { transform: scale(0.5) rotate(10deg); opacity: 0; } to { transform: scale(1) rotate(-2deg); opacity: 1; } }
+        .postcard-frame img { width: 100%; height: 300px; object-fit: cover; border: 1px solid #eee; transition: opacity 0.3s; }
+        .postcard-caption { color: #333; font-family: 'Dancing Script', cursive; font-size: 1.4rem; margin-top: 15px; font-weight: bold; }
+
+        .btn-claim { background: #4b360b; color: white; border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; font-weight: bold; margin-top: 20px; }
+
+        /* --- NOTEBOOK STYLES --- */
+        .notebook { width: 300px; height: 400px; position: relative; margin: 0 auto; perspective: 1500px; }
+        .paper { 
+            width: 100%; height: 100%; position: absolute; top: 0; left: 0;
+            transform-origin: left; transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d; border-radius: 0 15px 15px 0; cursor: pointer;
+        }
+        .front, .back { 
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden; 
+            padding: 25px; box-sizing: border-box; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; border-radius: 0 15px 15px 0;
+            box-shadow: inset -5px 0 10px rgba(0,0,0,0.1);
+        }
+        .back { transform: rotateY(180deg); background: #f0f0f0; }
+        .flipped { transform: rotateY(-160deg); }
+        
+        .p1-front { background: #ff4d6d; color: white; border: 2px solid #ff1a43; }
+        .p2-front { background: #fff9e6; color: #444; border: 1px solid #ddd; background-image: radial-gradient(#d1d1d1 1px, transparent 1px); background-size: 20px 20px; }
+        .p3-front { background: #fdf2f8; color: #d63384; border-left: 5px solid #ff4d6d; }
+        .p4-front { background: #ffffff; color: #333; border: 2px solid #ffd60a; }
+
+        .note-content { font-family: 'Dancing Script', cursive; font-size: 1.2rem; line-height: 1.4; text-align: center; }
+        .dancing { font-family: 'Dancing Script', cursive; color: #ff8fa3; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="startPage">
+            <h1 class="dancing" style="font-size: 2.5rem;">For My Mahek 🕊️</h1>
+            <div class="heart-btn heart-beat" id="heartBtn">❤️</div>
+            <div class="progress-container"><div id="progressBar"></div></div>
+            <p style="font-size: 0.8rem; opacity: 0.7;">PRESS & HOLD HEART</p>
+        </div>
+
+        <div id="distractionPage">
+            <h2 class="dancing">Move these away...</h2>
+            <div class="tag" style="background: #ff4d6d;" onclick="removeTag(this)">☁️ Bad Days</div>
+            <div class="tag" style="background: #00d2ff;" onclick="removeTag(this)">💼 Stress</div>
+            <div class="tag" style="background: #ffd60a; color:black;" onclick="removeTag(this)">🟡 Mood Swings</div>
+            <div class="tag" style="background: #0077b6;" onclick="removeTag(this)">📍 Distance</div>
+        </div>
+
+        <div id="giftPage">
+            <h2 class="dancing">Ready for the surprise?</h2>
+            <div id="giftBoxContainer" style="position: relative; display: inline-block;">
+                <div class="gift-box" onclick="openGift()">🎁</div>
+            </div>
+            <p style="font-size: 0.8rem; opacity: 0.7;">Tap to reveal Mahek's Gift</p>
+        </div>
+
+        <div id="ticketPage">
+            <h2 class="dancing" id="ticketTitle" style="color: #fcf6ba; font-size: 2rem;">Our Sweet Memories</h2>
+            <div class="golden-ticket" id="mainTicket">
+                <div id="ticketContent">
+                    <div style="font-size: 45px;">✨👑✨</div>
+                    <h3 style="margin:5px 0;">GOLDEN TICKET</h3>
+                    <button class="btn-claim" onclick="startMemories()">CLAIM MOMENTS 📸</button>
+                </div>
+                <div id="postcard" class="postcard-frame" onclick="nextMemory(event)">
+                    <img id="activeImg" src="">
+                    <div class="postcard-caption" id="captionText">Forever... ❤️</div>
+                </div>
+            </div>
+            <p id="hintText" class="hidden" style="margin-top: 15px; font-size: 0.8rem; color: #fcf6ba;">Tap photo for next ✨</p>
+        </div>
+
+        <div id="letterPage">
+            <h2 class="dancing">A Note for You 📖</h2>
+            <div class="notebook">
+                <div class="paper" id="p1" onclick="flip(1)" style="z-index: 4;">
+                    <div class="front p1-front">
+                        <h1 class="dancing">Valentine 2026</h1>
+                        <p>Specially crafted for</p>
+                        <h2 class="dancing" style="font-size: 2rem;">Mahek 🕊️</h2>
+                        <p style="font-size: 0.7rem; margin-top: 30px;">(Tap to open my heart)</p>
+                    </div>
+                    <div class="back"></div>
+                </div>
+                <div class="paper" id="p2" onclick="flip(2)" style="z-index: 3;">
+                    <div class="front p2-front">
+                        <div class="note-content">My Dearest Mahek,<br><br>You are the <b>best thing</b> that ever happened to me. Jab bhi tum mere paas hoti ho, life perfect lagti hai.<br><br>Thank you for being my strength. I love you! ❤️</div>
+                    </div>
+                    <div class="back"></div>
+                </div>
+                <div class="paper" id="p3" onclick="flip(3)" style="z-index: 2;">
+                    <div class="front p3-front">
+                        <div class="note-content">વહાલી મહેક, 🌸<br><br>તારી સ્મિત મારા દિવસને તેજસ્વી બનાવે છે. તારો સાથ મારા માટે આખી દુનિયા છે.<br><br>હમેશા મારી સાથે રહેજે. <br><b>હું તને બહુ પ્રેમ કરું છું! ❤️</b></div>
+                    </div>
+                    <div class="back"></div>
+                </div>
+                <div class="paper" id="p4" style="z-index: 1;">
+                    <div class="front p4-front">
+                        <div class="note-content">
+                            <h2 class="dancing" style="color:#ff4d6d">Thank You!</h2>
+                            <p style="color:#444">For being mine and making 2026 so special.</p>
+                            <div style="font-size: 40px;">♾️❤️</div>
+                            <p style="font-size: 0.9rem;">Forever & Always.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.8rem; color: #ff8fa3;">Happy Valentine's Day! 🌹</p>
+        </div>
+    </div>
+
+    <script>
+        const memories = [
+            { src: "private2.jpeg", text: "Starting our journey together! ❤️" },
+            { src: "private3.jpeg", text: "A sweet kiss for my Mahek 🕊️" },
+            { src: "private4.jpeg", text: "Sharing our hearts always ✨" },
+            { src: "private5.jpeg", text: "Exploring the world with you 🌍" },
+            { src: "private6.jpeg", text: "Late night calls and endless love 🌙" }
+        ];
+        let currentIdx = 0;
+        let progress = 0;
+        let holdTimer;
+
+        const heartBtn = document.getElementById('heartBtn');
+        const progressBar = document.getElementById('progressBar');
+
+        function startHold(e) {
+            e.preventDefault(); 
+            heartBtn.style.transform = "scale(0.85)";
+            holdTimer = setInterval(() => {
+                progress += 2.5; 
+                if (progress > 100) progress = 100;
+                progressBar.style.width = progress + "%";
+                if (progress >= 100) {
+                    clearInterval(holdTimer);
+                    document.getElementById('startPage').style.display = 'none';
+                    document.getElementById('distractionPage').style.display = 'block';
+                }
+            }, 50);
+        }
+
+        function stopHold() {
+            heartBtn.style.transform = "scale(1)";
+            clearInterval(holdTimer);
+            if (progress < 100) { progress = 0; progressBar.style.width = "0%"; }
+        }
+
+        heartBtn.addEventListener('mousedown', startHold);
+        window.addEventListener('mouseup', stopHold);
+        heartBtn.addEventListener('touchstart', startHold, {passive: false});
+        window.addEventListener('touchend', stopHold);
+
+        function removeTag(el) {
+            el.style.transform = "translateX(200%) scale(0)";
+            el.style.opacity = "0";
+            el.style.pointerEvents = "none";
+            const visibleTags = Array.from(document.querySelectorAll('.tag')).filter(t => t.style.opacity !== "0");
+            if (visibleTags.length === 0) {
+                setTimeout(() => {
+                    document.getElementById('distractionPage').style.display = 'none';
+                    document.getElementById('giftPage').style.display = 'block';
+                }, 600);
+            }
+        }
+
+        function createParticles() {
+            const container = document.getElementById('giftBoxContainer');
+            const colors = ['#ff4d6d', '#ffd60a', '#00d2ff', '#bf953f', '#ffffff'];
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                p.style.left = '50%';
+                p.style.top = '50%';
+                const tx = (Math.random() - 0.5) * 400 + 'px';
+                const ty = (Math.random() - 0.5) * 400 + 'px';
+                p.style.setProperty('--tx', tx);
+                p.style.setProperty('--ty', ty);
+                container.appendChild(p);
+                setTimeout(() => p.remove(), 800);
+            }
+        }
+
+        function openGift() {
+            const gb = document.querySelector('.gift-box');
+            createParticles();
+            gb.innerHTML = "💥";
+            gb.style.transform = "scale(3)";
+            gb.style.opacity = "0";
+            gb.style.transition = "all 0.5s ease";
+            
+            setTimeout(() => {
+                document.getElementById('giftPage').style.display = 'none';
+                document.getElementById('ticketPage').style.display = 'block';
+            }, 600);
+        }
+
+        function startMemories() {
+            document.getElementById('ticketContent').classList.add('hidden');
+            document.getElementById('postcard').style.display = 'block';
+            document.getElementById('hintText').classList.remove('hidden');
+            document.getElementById('mainTicket').style.background = "none";
+            document.getElementById('mainTicket').style.border = "none";
+            document.getElementById('mainTicket').style.boxShadow = "none";
+            document.getElementById('ticketTitle').style.color = "#ff4d6d";
+            updateMemory();
+        }
+
+        function updateMemory() {
+            const img = document.getElementById('activeImg');
+            img.style.opacity = "0";
+            setTimeout(() => {
+                img.src = memories[currentIdx].src;
+                document.getElementById('captionText').innerText = memories[currentIdx].text;
+                img.style.opacity = "1";
+            }, 200);
+        }
+
+        function nextMemory(e) {
+            e.stopPropagation();
+            if (currentIdx < memories.length - 1) {
+                currentIdx++;
+                updateMemory();
+            } else {
+                document.getElementById('ticketPage').style.display = 'none';
+                document.getElementById('letterPage').style.display = 'block';
+            }
+        }
+
+        function flip(page) {
+            document.getElementById('p' + page).classList.toggle('flipped');
+        }
+    </script>
+</body>
+</html>
